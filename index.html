@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Olanrewaju Ogunniran, 3D artist</title>
+<meta name="claude:search" content="Portfolio website of a freelance 3D artist and materials engineer. Visitors browse product renders, cutaways and exploded views, AR-ready models, animation clips and brand graphics, open any image large, and find an email address and phone number to hire from. Full-width bands of teal, black and yellow around large product images. Also: 3D artist portfolio, product visualization showcase.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Freelance 3D artist with a degree in materials engineering. Product renders, cutaways, AR-ready models and animation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Olanrewaju Ogunniran, 3D artist">
+<meta property="og:description" content="Product renders, cutaways, AR-ready models and animation.">
+<meta property="og:url" content="https://olanrewajuogunniran1-web.github.io/">
+<meta property="og:image" content="https://olanrewajuogunniran1-web.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blue e-bike render beside the name Olanrewaju Ogunniran, freelance 3D artist">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://olanrewajuogunniran1-web.github.io/">
+<meta name="theme-color" content="#2f5b6f">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+
+/* Colors. Teal is the backdrop of the bike render, so the image and the page share one field. */
+:root{color-scheme:light;--teal:#2f5b6f;--black:#0b0b0b;--yellow:#ffd21f;--dark:#10222b;--paper:#fff;--ink:#10222b;--soft:#4a5f69;--line:#cfd9de}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#2f4854}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#2f4854}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Mona Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2{margin:0;font-stretch:125%;font-weight:700;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.1vw,56px)}
+h2{font-size:clamp(27px,3.2vw,44px)}
+h3{margin:0 0 10px;font-size:17px;font-weight:650}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--yellow);color:var(--dark);padding:10px 16px}
+.pad{padding:clamp(48px,6.5vw,96px) max(5vw,18px)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:14px 48px;align-items:end;padding:clamp(52px,7vw,104px) max(5vw,18px) clamp(26px,3vw,44px)}
+.black{background:var(--black);color:#fff}
+
+/* Opening */
+.hero{position:relative;background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,32vw) 1fr;align-items:center;min-height:min(100svh,54vw);overflow:hidden}
+nav{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 28px;padding:14px max(5vw,18px);z-index:2}
+nav a{padding:11px 0;text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
+.intro{padding:88px 0 56px max(5vw,18px);z-index:1}
+.intro p{margin-top:20px;font-size:clamp(17px,1.45vw,20px);line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.btn{display:inline-block;background:var(--yellow);color:var(--dark);font:650 17px/1.2 "Mona Sans",system-ui,sans-serif;text-decoration:none;padding:14px 24px;border:0;border-radius:4px;cursor:pointer}
+.btn:hover{background:#ffe066}
+.bike{margin:0;align-self:end;width:69vw;justify-self:end;position:relative}
+.bike img{width:100%;mask-image:linear-gradient(#000 93%,transparent),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
+.bike figcaption{position:absolute;right:max(5vw,18px);bottom:14px;font-size:14px}
+
+/* Image walls: each caption sits on the color of its own render's backdrop */
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.wall figure{margin:0;display:flex;flex-direction:column;background:var(--c);color:var(--t)}
+.shot{display:block;flex:none;overflow:hidden;cursor:zoom-in}
+.shot:focus-visible{outline-offset:-4px}
+.shot img{width:100%;height:100%;object-fit:cover}
+.wall .shot{aspect-ratio:1}
+.wall figcaption{padding:11px 16px 15px;font-size:14px;line-height:1.35}
+.wall .big{grid-column:span 2;grid-row:span 2}.wall .big .shot{aspect-ratio:auto;flex:1 1 0;position:relative}.wall .big img{position:absolute;inset:0}
+.wall .big figcaption{font-size:16px;padding:13px 20px 18px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tall .shot{aspect-ratio:4/5}
+.film .shot{aspect-ratio:16/9}
+.wide-shot{margin:0}.wide-shot .shot img{height:auto}
+.wide-shot figcaption{padding:12px max(5vw,18px) 28px;font-size:14px}
+
+/* AR models */
+.ar{background:var(--yellow);color:var(--dark);overflow:hidden}
+.ar .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:clamp(24px,3vw,44px);align-items:center;padding-left:max(5vw,18px)}
+.ar .top div{padding-block:clamp(48px,6vw,88px)}
+.ar .top p{margin-top:18px}
+.ar .top img{width:108%;max-width:none;padding-top:clamp(24px,4vw,56px)}
+.facts{list-style:none;margin:0;padding:0 max(5vw,18px) clamp(48px,6vw,84px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.facts b{display:block;font-size:clamp(34px,4.4vw,60px);font-stretch:125%;font-weight:750;line-height:1.1;letter-spacing:-.02em}
+
+/* Waqtly */
+.waq{background:#b3bfcc;color:var(--dark);position:relative}
+.waq .words{position:absolute;left:max(5vw,18px);top:clamp(36px,5vw,72px);width:27vw;z-index:1;pointer-events:none}
+.waq .words p{margin-top:16px}
+
+/* Animation */
+.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px;padding:0 max(5vw,18px) clamp(56px,7vw,104px)}
+.clips figure{margin:0;grid-column:span 2}
+.clips .lead{grid-column:span 4;grid-row:span 2}
+.clip{position:relative;aspect-ratio:16/9;background:#000}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clips figcaption{padding-top:10px;font-size:15px;line-height:1.35}
+.play{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
+.play::before{content:"";position:absolute;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--yellow)}
+.play::after{content:"";position:absolute;left:30px;bottom:27px;width:15px;height:18px;background:var(--dark);clip-path:polygon(0 0,100% 50%,0 100%)}
+.lead .play::before{left:20px;bottom:20px;width:76px;height:76px}.lead .play::after{left:49px;bottom:45px;width:22px;height:26px}
+.play:hover::before{background:#fff}.play:focus-visible{outline-offset:-4px}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,7vw,110px)}
+.about p{margin-top:18px}.about h3{margin-top:34px}
+.about ul{margin:0;padding-left:1.1em}.about li{padding:3px 0}
+.rows{margin:0;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--soft);font-variant-numeric:tabular-nums}.rows dd{margin:0}.rows span{display:block;color:var(--soft);font-size:15.5px}
+.about .right h3:first-child{margin-top:0}
+
+/* Contact */
+.contact{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.contact .pad{align-self:center}
+.contact p{margin-top:18px}
+.big-link{font-size:clamp(18px,2.35vw,31px);font-weight:650;font-stretch:112%;overflow-wrap:anywhere;line-height:1.3}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:26px}.links a{padding:10px 0}
+.contact img{width:100%;height:100%;object-fit:cover}
+.contact small{display:block;margin-top:34px;font-size:14px;opacity:.9}
+
+/* Large view */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0b0b;color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain}
+dialog div{display:flex;gap:10px;align-items:center;padding:12px max(3vw,14px)}
+dialog p{flex:1;max-width:none;font-size:15px;line-height:1.35}
+dialog button{min-width:44px;height:44px;padding:0 14px;border:1px solid #6d7a80;border-radius:4px;background:none;color:#fff;font:550 15px "Mona Sans",system-ui,sans-serif;cursor:pointer}
+dialog button:hover{background:#fff;color:#0b0b0b}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .intro{padding:84px max(5vw,18px) 8px}
+  .bike{width:106%;margin-left:-3%;justify-self:start}
+  .bike figcaption{right:auto;left:calc(3% + max(5vw,18px));position:static;padding:0 0 18px calc(3% + max(5vw,18px))}
+  .about{grid-template-columns:1fr}
+  .waq .words{position:static;width:auto;padding:52px max(5vw,18px) 20px}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  .head{grid-template-columns:1fr}
+  .wall{grid-template-columns:1fr 1fr}
+  .wall .big .shot{flex:none;aspect-ratio:1}.film .big .shot{aspect-ratio:16/10}
+  .three .first{grid-column:span 2}
+  .wall figcaption{padding:9px 12px 13px}
+  .ar .top{grid-template-columns:1fr;padding-right:max(5vw,18px)}.ar .top div{padding-bottom:0}
+  .ar .top img{width:112%}
+  .facts{grid-template-columns:1fr 1fr;padding-top:36px}
+  .clips{grid-template-columns:1fr 1fr;gap:22px 12px}.clips figure{grid-column:span 1}.clips .lead,.clips .wide{grid-column:span 2;grid-row:auto}
+  .play::before{left:8px;bottom:8px;width:44px;height:44px}.play::after{left:24px;bottom:21px}
+  .lead .play::before{left:12px;bottom:12px;width:56px;height:56px}.lead .play::after{left:33px;bottom:30px;width:17px;height:20px}
+  .clips figcaption{font-size:14px}
+  .contact{grid-template-columns:1fr}.contact img{aspect-ratio:16/10}
+  .rows div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#animation">Animation</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>Olanrewaju Ogunniran</h1>
+    <p>I&rsquo;m a freelance 3D artist with a degree in materials engineering. I make product renders, cutaways, AR-ready models and animation, and I&rsquo;m available now for remote work.</p>
+    <p class="cta"><a class="btn" href="#contact">Contact me</a> <a href="#work">See the work</a></p>
+  </div>
+  <figure class="bike">
+    <img src="img/bike-1000.webp" srcset="img/bike-1000.webp 1000w, img/bike-1920.webp 1920w" sizes="(max-width:900px) 106vw, 69vw" width="1920" height="1080" alt="Render of a blue Fischer Viator e-bike with black mudguards and a rear rack against a teal backdrop" fetchpriority="high">
+    <figcaption>Fischer Viator 8.0i e-bike</figcaption>
+  </figure>
+</header>
+
+<main>
+<section id="work">
+  <div class="head">
+    <h2>Product renders</h2>
+    <p>I model, texture, light and render products for websites, ads and social media. Select any image to see it large.</p>
+  </div>
+  <div class="wall">
+    <figure class="big" style="--c:#1c1b1b;--t:#fff">
+      <a class="shot" href="img/turntable-1600.webp"><img src="img/turntable-800.webp" srcset="img/turntable-800.webp 800w, img/turntable-1600.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" width="1600" height="1600" alt="Render of a wooden turntable and two small speakers packed in a black felt-lined box, seen from above" loading="lazy"></a>
+      <figcaption>Turntable and speaker gift set</figcaption>
+    </figure>
+    <figure style="--c:#eff4f8;--t:#10222b">
+      <a class="shot" href="img/bracelet-1400.webp"><img src="img/bracelet-700.webp" srcset="img/bracelet-700.webp 700w, img/bracelet-1400.webp 1400w" sizes="(max-width:700px) 50vw, 25vw" width="1400" height="1400" alt="Render of a black braided leather bracelet with polished steel fittings, its clasp shown beside it" loading="lazy"></a>
+      <figcaption>Braided bracelet and clasp</figcaption>
+    </figure>
+    <figure style="--c:#76583f;--t:#fff">
+      <a class="shot" href="img/earbuds-1400.webp"><img src="img/earbuds-700.webp" srcset="img/earbuds-700.webp 700w, img/earbuds-1400.webp 1400w" sizes="(max-width:700px) 50vw, 25vw" width="1400" height="1400" alt="Render of black wireless earbuds and their round case on a wooden table by a window" loading="lazy"></a>
+      <figcaption>Wireless earbuds, lifestyle scene</figcaption>
+    </figure>
+    <figure style="--c:#fdfdfd;--t:#10222b">
+      <a class="shot" href="img/dumbbells-1400.webp"><img src="img/dumbbells-700.webp" srcset="img/dumbbells-700.webp 700w, img/dumbbells-1400.webp 1400w" sizes="(max-width:700px) 50vw, 25vw" width="1400" height="1400" alt="Render of black dumbbells with lime green grips and collars on white" loading="lazy"></a>
+      <figcaption>Adjustable dumbbell set</figcaption>
+    </figure>
+    <figure style="--c:#dfdfdf;--t:#10222b">
+      <a class="shot" href="img/bottle-1400.webp"><img src="img/bottle-700.webp" srcset="img/bottle-700.webp 700w, img/bottle-1400.webp 1400w" sizes="(max-width:700px) 50vw, 25vw" width="1400" height="1750" alt="Render of a matte black Elystria water bottle with its spout lid open" loading="lazy"></a>
+      <figcaption>Elystria steel bottle</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="black">
+  <div class="head">
+    <h2>Cutaways and exploded views</h2>
+    <p>I trained in foundry, machining and fabrication, which helps when a picture has to show what is inside a product and how it goes together.</p>
+  </div>
+  <figure class="wide-shot">
+    <a class="shot" href="img/tire-2000.webp"><img src="img/tire-1000.webp" srcset="img/tire-1000.webp 1000w, img/tire-2000.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Cutaway render of a knobbly Meizeweg tire with its inner layers peeled back in green, silver, blue, yellow and red, labeled in Spanish" loading="lazy"></a>
+    <figcaption>Meizeweg reinforced tire, labeled in Spanish</figcaption>
+  </figure>
+  <div class="wall three">
+    <figure class="first" style="--c:#fbfbfb;--t:#10222b">
+      <a class="shot" href="img/blanket-1600.webp"><img src="img/blanket-800.webp" srcset="img/blanket-800.webp 800w, img/blanket-1600.webp 1600w" sizes="(max-width:700px) 100vw, 33vw" width="1600" height="1574" alt="Exploded view of a round blanket showing five labeled layers above its brown carry cover" loading="lazy"></a>
+      <figcaption>Toted blanket, five layers</figcaption>
+    </figure>
+    <figure style="--c:#fefefe;--t:#10222b">
+      <a class="shot" href="img/dumbbell-parts-1400.webp"><img src="img/dumbbell-parts-700.webp" srcset="img/dumbbell-parts-700.webp 700w, img/dumbbell-parts-1400.webp 1400w" sizes="(max-width:700px) 100vw, 33vw" width="1400" height="1400" alt="Render of a dumbbell kit laid out as collars, connecting bar, two handles and four stacks of plates" loading="lazy"></a>
+      <figcaption>Dumbbell kit, every part</figcaption>
+    </figure>
+    <figure style="--c:#f4f4f5;--t:#10222b">
+      <a class="shot" href="img/house-1600.webp"><img src="img/house-800.webp" srcset="img/house-800.webp 800w, img/house-1600.webp 1600w" sizes="(max-width:700px) 100vw, 33vw" width="1600" height="1427" alt="White cutaway model of a house with cooling units and pipe runs picked out in blue and black" loading="lazy"></a>
+      <figcaption>Water-cooled system in a house</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ar">
+  <div class="top">
+    <div>
+      <h2>AR-ready models</h2>
+      <p>In 2025 a client on Upwork hired me to build Rokid AR glasses for Shopify&rsquo;s AR view, and left a 5-star review. I deliver GLB and glTF files, compressed with Draco and KTX2 when a project needs it.</p>
+    </div>
+    <img src="img/glasses-900.webp" srcset="img/glasses-900.webp 900w, img/glasses-1800.webp 1800w" sizes="(max-width:700px) 112vw, 66vw" width="1800" height="1009" alt="Render of dark gray Rokid AR glasses seen from the front left" loading="lazy">
+  </div>
+  <ul class="facts">
+    <li><b>5</b> GLB product models, delivered with preview renders</li>
+    <li><b>15 MB</b> size limit, met by every model</li>
+    <li><b>1:1</b> real-world scale, in millimeters</li>
+    <li><b>0</b> compression warnings in Shopify&rsquo;s validation</li>
+  </ul>
+</section>
+
+<section class="waq">
+  <div class="words">
+    <h2>Waqtly tablets</h2>
+    <p>Product visuals and social media designs made on contract for Hexabug Technologies in Estonia, 2025 to 2026. I also built and optimized a 3D model of the tablet for AR viewing.</p>
+  </div>
+  <a class="shot" href="img/waqtly-three-2000.webp" data-cap="Waqtly tablets in black and white"><img src="img/waqtly-three-1000.webp" srcset="img/waqtly-three-1000.webp 1000w, img/waqtly-three-2000.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Render of three Waqtly tablets, two showing their screens and one showing its stand, on a pale blue studio floor" loading="lazy"></a>
+  <div class="wall tall">
+    <figure style="--c:#a39d94;--t:#10222b">
+      <a class="shot" href="img/waqtly-wall-1200.webp"><img src="img/waqtly-wall-700.webp" srcset="img/waqtly-wall-700.webp 700w, img/waqtly-wall-1200.webp 1200w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="1500" alt="Render of a Waqtly tablet mounted on a textured wall in a sunlit living room" loading="lazy"></a>
+      <figcaption>Mounted on a wall</figcaption>
+    </figure>
+    <figure style="--c:#5b4b44;--t:#fff">
+      <a class="shot" href="img/waqtly-table-1200.webp"><img src="img/waqtly-table-700.webp" srcset="img/waqtly-table-700.webp 700w, img/waqtly-table-1200.webp 1200w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="1500" alt="Render of a white-framed Waqtly tablet standing on a wooden table beside a bowl of dates and a plant" loading="lazy"></a>
+      <figcaption>On a dining table</figcaption>
+    </figure>
+    <figure style="--c:#0d0d0d;--t:#fff">
+      <a class="shot" href="img/waqtly-night-ad-1080.webp"><img src="img/waqtly-night-ad-700.webp" srcset="img/waqtly-night-ad-700.webp 700w, img/waqtly-night-ad-1080.webp 1080w" sizes="(max-width:700px) 50vw, 25vw" width="1080" height="1350" alt="Waqtly social media ad showing the tablet on a windowsill at night during the call to prayer" loading="lazy"></a>
+      <figcaption>Social ad, night scene</figcaption>
+    </figure>
+    <figure style="--c:#4c4a49;--t:#fff">
+      <a class="shot" href="img/waqtly-ad-1080.webp"><img src="img/waqtly-ad-700.webp" srcset="img/waqtly-ad-700.webp 700w, img/waqtly-ad-1080.webp 1080w" sizes="(max-width:700px) 50vw, 25vw" width="1080" height="1350" alt="Waqtly social media ad showing the tablet on a dark plinth against a brown backdrop" loading="lazy"></a>
+      <figcaption>Social ad, studio scene</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="black" id="animation">
+  <div class="head">
+    <h2>Animation</h2>
+    <p>Product films, assembly guides and motion graphics. These clips play without sound.</p>
+  </div>
+  <div class="clips">
+    <figure class="lead">
+      <div class="clip"><video src="video/steelchimp.mp4" poster="img/clip-steelchimp.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>SteelChimp overhead storage, installation guide</figcaption>
+    </figure>
+    <figure class="wide">
+      <div class="clip"><video src="video/airofit.mp4" poster="img/clip-airofit.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Airofit breathing trainer and app</figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="video/lipgloss.mp4" poster="img/clip-lipgloss.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Andrea Rif lip gloss</figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="video/dumbbells.mp4" poster="img/clip-dumbbells.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Tyga Fitness dumbbell assembly</figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="video/bangles.mp4" poster="img/clip-bangles.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Gold and silver bangles</figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="video/farlo.mp4" poster="img/clip-farlo.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Farlo payment cards</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Brand and social graphics</h2>
+    <p>3D illustrations, emblems and scenes for launches, campaigns and social channels.</p>
+  </div>
+  <div class="wall film">
+    <figure class="big" style="--c:#132113;--t:#fff">
+      <a class="shot" href="img/bardi-1600.webp"><img src="img/bardi-800.webp" srcset="img/bardi-800.webp 800w, img/bardi-1600.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" width="1600" height="1067" alt="3D illustration of a white and green factory board with pipes marked supply and borrow around the Bardi logo" loading="lazy"></a>
+      <figcaption>Bardi, explainer scene</figcaption>
+    </figure>
+    <figure style="--c:#2f43c4;--t:#fff">
+      <a class="shot" href="img/rocket-1600.webp"><img src="img/rocket-800.webp" srcset="img/rocket-800.webp 800w, img/rocket-1600.webp 1600w" sizes="(max-width:700px) 50vw, 25vw" width="1600" height="900" alt="Launch graphic with a pink 3D rocket rising from blue blocks" loading="lazy"></a>
+      <figcaption>AutoMatic, launch announcement</figcaption>
+    </figure>
+    <figure style="--c:#161b20;--t:#fff">
+      <a class="shot" href="img/emblem-1600.webp"><img src="img/emblem-800.webp" srcset="img/emblem-800.webp 800w, img/emblem-1600.webp 1600w" sizes="(max-width:700px) 50vw, 25vw" width="1600" height="900" alt="3D emblem of the Association of Materials Science and Engineering Students, half gear and half molecule" loading="lazy"></a>
+      <figcaption>Student association emblem</figcaption>
+    </figure>
+    <figure style="--c:#0d2126;--t:#fff">
+      <a class="shot" href="img/city-day-1800.webp"><img src="img/city-day-800.webp" srcset="img/city-day-800.webp 800w, img/city-day-1800.webp 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1800" height="1012" alt="3D city scene with the Statue of Liberty standing in a square of office towers" loading="lazy"></a>
+      <figcaption>City square, day</figcaption>
+    </figure>
+    <figure style="--c:#232728;--t:#fff">
+      <a class="shot" href="img/city-night-1800.webp"><img src="img/city-night-800.webp" srcset="img/city-night-800.webp 800w, img/city-night-1800.webp 1800w" sizes="(max-width:700px) 50vw, 25vw" width="1800" height="1013" alt="3D city street at night with neon signs and wet pavement" loading="lazy"></a>
+      <figcaption>City street, night</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="about pad" id="about">
+  <div>
+    <h2>About me</h2>
+    <p>I&rsquo;ve freelanced since 2021, through Upwork and directly with clients. I work closely with engineers to turn technical requirements into accurate 2D and 3D designs, and my manufacturing training means I design with production in mind.</p>
+    <h3>I also take on</h3>
+    <ul>
+      <li>CAD models and technical drawings</li>
+      <li>Models optimized for 3D printing</li>
+      <li>Casting simulation, with Altair&rsquo;s Inspire for Casting certificate (2024)</li>
+      <li>Video editing and motion graphics</li>
+      <li>Review of 3D and design work for AI training</li>
+    </ul>
+    <h3>Tools</h3>
+    <p style="margin-top:0">Blender, Adobe Substance, Photoshop, After Effects, Premiere Pro, DaVinci Resolve, Unreal Engine, SolidWorks, AutoCAD, Altair Inspire Cast</p>
+  </div>
+  <div class="right">
+    <h3>Experience</h3>
+    <dl class="rows">
+      <div><dt>2021 to now</dt><dd>Freelance 3D artist and technical designer <span>Upwork and direct clients</span></dd></div>
+      <div><dt>2026</dt><dd>AI reviewer, 3D and design work <span>Contract, AI training projects</span></dd></div>
+      <div><dt>2025 to 2026</dt><dd>3D generalist and designer <span>Hexabug Technologies O&Uuml;, Estonia</span></dd></div>
+      <div><dt>2025 to 2026</dt><dd>Fabrication, CAD, machining and graphic design <span>Central Technological Laboratory and Workshops, Obafemi Awolowo University</span></dd></div>
+      <div><dt>2023</dt><dd>Industrial trainee, six months <span>Nigeria Machine Tools Ltd, Osogbo</span></dd></div>
+    </dl>
+    <h3>Education and membership</h3>
+    <dl class="rows">
+      <div><dt>2026</dt><dd>Member, The Nigerian Society of Engineers</dd></div>
+      <div><dt>2024</dt><dd>B.Sc. (Hons) Materials Science and Engineering <span>Obafemi Awolowo University</span></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="pad">
+    <h2>Contact me</h2>
+    <p>Tell me about your product and what you need. I&rsquo;m in Ile-Ife, Nigeria (UTC+1) and keep flexible hours for clients in the US, Europe and Asia.</p>
+    <p><a class="big-link" href="mailto:olanrewajuogunniran1@gmail.com" id="mail">olanrewajuogunniran1@gmail.com</a><br>
+    <a class="big-link" href="tel:+2348036736559">+234 803 673 6559</a></p>
+    <p><button class="btn" id="copy" type="button">Copy email address</button></p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/olanrewaju-ogunniran">LinkedIn</a>
+      <a href="https://www.instagram.com/lanrecool626/">Instagram</a>
+    </div>
+    <small>Product names and logos belong to their owners.</small>
+  </div>
+  <img src="img/bike-detail-600.webp" srcset="img/bike-detail-600.webp 600w, img/bike-detail-1080.webp 1080w" sizes="(max-width:700px) 100vw, 42vw" width="1080" height="1080" alt="Close-up render of the blue e-bike frame with a folding lock strapped to the down tube" loading="lazy">
+</footer>
+
+<dialog id="box" aria-label="Large view">
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <div><p></p><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div>
+</dialog>
+
+<script>
+{
+  // Large view for every image marked class="shot"
+  const box = document.getElementById('box'), pic = box.querySelector('img'), cap = box.querySelector('p');
+  const shots = [...document.querySelectorAll('.shot')];
+  let at = 0;
+  const show = i => {
+    at = (i + shots.length) % shots.length;
+    const a = shots[at], label = a.dataset.cap || a.parentElement.querySelector('figcaption').textContent;
+    pic.src = a.getAttribute('href');
+    pic.alt = a.querySelector('img').alt;
+    cap.textContent = label;
+  };
+  shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); show(i); box.showModal(); }));
+  document.getElementById('prev').onclick = () => show(at - 1);
+  document.getElementById('next').onclick = () => show(at + 1);
+  document.getElementById('shut').onclick = () => box.close();
+  pic.onclick = () => box.close();
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+
+  // One large play button per clip; the browser's own controls appear once it plays
+  const clips = [...document.querySelectorAll('.clip video')];
+  for (const v of clips) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'play';
+    b.setAttribute('aria-label', 'Play: ' + v.closest('figure').querySelector('figcaption').textContent);
+    v.controls = false;
+    v.after(b);
+    b.onclick = () => { b.remove(); v.controls = true; v.focus(); v.play().catch(() => {}); };
+    v.addEventListener('play', () => clips.forEach(o => o !== v && o.pause()));
+  }
+
+  // Copy the email address
+  const copy = document.getElementById('copy'), mail = document.getElementById('mail');
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(mail.textContent); copy.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(mail); copy.textContent = 'Selected, now copy it'; }
+    setTimeout(() => copy.textContent = 'Copy email address', 2500);
+  };
+}
+</script>
+</body>
+</html>
