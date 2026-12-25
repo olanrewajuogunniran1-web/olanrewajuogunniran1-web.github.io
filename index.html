@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Olanrewaju Ogunniran, 3D artist</title>
-<meta name="claude:search" content="Portfolio website of a freelance 3D artist and materials engineer. Visitors browse product renders, cutaways and exploded views, AR-ready models, animation clips and brand graphics, open any image large, and find an email address and phone number to hire from. Full-width bands of teal, black and yellow around large product images. Also: 3D artist portfolio, product visualization showcase.">
+<meta name="claude:search" content="Portfolio website of a freelance 3D artist, graphic designer and video editor. Visitors browse product renders, cutaways and exploded views, turn a pair of AR glasses around by dragging, play animation clips, open any image large, and find an email address and phone number to hire from. Yellow 3D lettering behind an e-bike on teal, then full-width dark, black and yellow bands. Also: 3D artist portfolio, product visualization showcase.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Freelance 3D artist with a degree in materials engineering. Product renders, cutaways, AR-ready models and animation.">
+<meta name="description" content="Freelance 3D artist, graphic designer and video editor. Product renders, cutaways, AR-ready models, animation and graphics.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Olanrewaju Ogunniran, 3D artist">
-<meta property="og:description" content="Product renders, cutaways, AR-ready models and animation.">
+<meta property="og:description" content="Freelance 3D artist, graphic designer and video editor.">
 <meta property="og:url" content="https://olanrewajuogunniran1-web.github.io/">
 <meta property="og:image" content="https://olanrewajuogunniran1-web.github.io/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Blue e-bike render beside the name Olanrewaju Ogunniran, freelance 3D artist">
+<meta property="og:image:alt" content="The name Olanrewaju Ogunniran in yellow 3D letters behind a blue e-bike render">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://olanrewajuogunniran1-web.github.io/">
 <meta name="theme-color" content="#2f5b6f">
@@ -23,9 +23,7 @@
 @font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 
 /* Colors. Teal is the backdrop of the bike render, so the image and the page share one field. */
-:root{color-scheme:light;--teal:#2f5b6f;--black:#0b0b0b;--yellow:#ffd21f;--dark:#10222b;--paper:#fff;--ink:#10222b;--soft:#4a5f69;--line:#cfd9de}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#2f4854}}
-:root[data-theme=dark]{color-scheme:dark;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#2f4854}
+:root{color-scheme:dark;--teal:#2f5b6f;--black:#0b0b0b;--yellow:#ffd21f;--dark:#10222b;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#35505d}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -44,16 +42,21 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .black{background:var(--black);color:#fff}
 
 /* Opening */
-.hero{position:relative;background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,32vw) 1fr;align-items:center;min-height:min(100svh,54vw);overflow:hidden}
+.hero{position:relative;background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,32vw) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:min(100svh,59vw);overflow:hidden}
 nav{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 28px;padding:14px max(5vw,18px);z-index:2}
-nav a{padding:11px 0;text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
-.intro{padding:88px 0 56px max(5vw,18px);z-index:1}
-.intro p{margin-top:20px;font-size:clamp(17px,1.45vw,20px);line-height:1.5}
+nav a{padding:11px 0;white-space:nowrap;text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
+/* The name is a 3D render, shot from 25 camera angles. It sits behind the bike and turns with the mouse. */
+.name{grid-area:1/1/2/-1;position:relative;width:104.6vw;aspect-ratio:1400/406;margin:clamp(40px,3vw,50px) 0 0 -1.1vw}
+.name::before{content:"";position:absolute;inset:0;background:url(img/name/shadow.webp) center/100% 100%}
+.name img,.name canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro{grid-area:2/1;align-self:center;margin-top:-3vw;padding:0 0 44px max(5vw,18px);z-index:2}
+.intro p{margin-top:0;font-size:clamp(17px,1.45vw,20px);line-height:1.5}
+.intro .cta{margin-top:22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .btn{display:inline-block;background:var(--yellow);color:var(--dark);font:650 17px/1.2 "Mona Sans",system-ui,sans-serif;text-decoration:none;padding:14px 24px;border:0;border-radius:4px;cursor:pointer}
 .btn:hover{background:#ffe066}
-.bike{margin:0;align-self:end;width:69vw;justify-self:end;position:relative}
-.bike img{width:100%;mask-image:linear-gradient(#000 93%,transparent),linear-gradient(90deg,transparent,#000 5%);mask-composite:intersect}
+.bike{grid-area:1/2/-1/-1;z-index:1;margin:0;align-self:end;width:69vw;justify-self:end;position:relative;pointer-events:none}
+.bike img{width:100%}
 .bike figcaption{position:absolute;right:max(5vw,18px);bottom:14px;font-size:14px}
 
 /* Image walls: each caption sits on the color of its own render's backdrop */
@@ -69,8 +72,18 @@ nav a{padding:11px 0;text-decoration:none;font-weight:550}nav a:hover{text-decor
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tall .shot{aspect-ratio:4/5}
 .film .shot{aspect-ratio:16/9}
+.posters{grid-template-columns:1fr 1fr}
 .wide-shot{margin:0}.wide-shot .shot img{height:auto}
 .wide-shot figcaption{padding:12px max(5vw,18px) 28px;font-size:14px}
+
+/* With a mouse, each picture tilts inside its frame and catches the light */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .shot{position:relative;perspective:900px}
+  .shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .shot::after{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side,rgb(255 255 255/.2),transparent);transform:translate(calc(var(--x,0)*45%),calc(var(--y,0)*45%));opacity:0;transition:opacity .35s;pointer-events:none}
+  .shot.on img{transform:scale(1.1) rotateX(calc(var(--y)*-5deg)) rotateY(calc(var(--x)*6deg));transition-duration:.15s}
+  .shot.on::after{opacity:1}
+}
 
 /* AR models */
 .ar{background:var(--yellow);color:var(--dark);overflow:hidden}
@@ -80,6 +93,20 @@ nav a{padding:11px 0;text-decoration:none;font-weight:550}nav a:hover{text-decor
 .ar .top img{width:108%;max-width:none;padding-top:clamp(24px,4vw,56px)}
 .facts{list-style:none;margin:0;padding:0 max(5vw,18px) clamp(48px,6vw,84px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
 .facts b{display:block;font-size:clamp(34px,4.4vw,60px);font-stretch:125%;font-weight:750;line-height:1.1;letter-spacing:-.02em}
+
+.ar :focus-visible{outline-color:var(--dark)}
+
+/* Glasses that turn: 120 renders, 3 degrees apart, drawn as the visitor drags */
+.spin{margin:0;padding:0 max(5vw,18px) clamp(44px,5.5vw,76px)}
+.stage{position:relative;max-width:1120px;margin:0 auto;aspect-ratio:5/2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.stage:active{cursor:grabbing}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.spin figcaption{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;font-weight:550}
+.axes{flex:none;width:84px;height:84px}.axes [data-go]{cursor:pointer}
+.skin{display:flex;border:2px solid var(--dark);border-radius:6px;overflow:hidden}
+.skin button{min-height:44px;padding:0 18px;border:0;background:none;color:var(--dark);font:650 16px "Mona Sans",system-ui,sans-serif;cursor:pointer}
+.skin button[aria-pressed=true]{background:var(--dark);color:var(--yellow)}.skin button:focus-visible{outline-offset:-5px}
+.skin button[aria-pressed=true]:focus-visible{outline-color:var(--yellow)}
 
 /* Waqtly */
 .waq{background:#b3bfcc;color:var(--dark);position:relative}
@@ -97,16 +124,17 @@ nav a{padding:11px 0;text-decoration:none;font-weight:550}nav a:hover{text-decor
 .play::before{content:"";position:absolute;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--yellow)}
 .play::after{content:"";position:absolute;left:30px;bottom:27px;width:15px;height:18px;background:var(--dark);clip-path:polygon(0 0,100% 50%,0 100%)}
 .lead .play::before{left:20px;bottom:20px;width:76px;height:76px}.lead .play::after{left:49px;bottom:45px;width:22px;height:26px}
-.play:hover::before{background:#fff}.play:focus-visible{outline-offset:-4px}
+.clip.live .play::before,.clip.live .play::after{opacity:0}.play:hover::before{background:#fff}.play:focus-visible{outline-offset:-4px}
 
 /* About */
+.crafts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);padding:0 max(5vw,18px)}
+.crafts h3{margin:0 0 12px;font-size:clamp(23px,2.55vw,38px);font-stretch:125%;font-weight:750;line-height:1.08;letter-spacing:-.015em;color:var(--yellow)}
+.crafts .kit{margin-top:8px;color:var(--soft);font-size:15.5px}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,7vw,110px)}
-.about p{margin-top:18px}.about h3{margin-top:34px}
-.about ul{margin:0;padding-left:1.1em}.about li{padding:3px 0}
+.about ul{margin:0;padding-left:1.1em}.about li{padding:3px 0}.about ul+h3{margin-top:34px}
 .rows{margin:0;border-top:1px solid var(--line)}
 .rows div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
 .rows dt{color:var(--soft);font-variant-numeric:tabular-nums}.rows dd{margin:0}.rows span{display:block;color:var(--soft);font-size:15.5px}
-.about .right h3:first-child{margin-top:0}
 
 /* Contact */
 .contact{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
@@ -127,22 +155,27 @@ dialog button{min-width:44px;height:44px;padding:0 14px;border:1px solid #6d7a80
 dialog button:hover{background:#fff;color:#0b0b0b}
 
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0}
-  .intro{padding:84px max(5vw,18px) 8px}
-  .bike{width:106%;margin-left:-3%;justify-self:start}
-  .bike figcaption{right:auto;left:calc(3% + max(5vw,18px));position:static;padding:0 0 18px calc(3% + max(5vw,18px))}
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .name{width:105%;margin:66px 0 0 -1.6%}
+  .bike{width:106%;margin:-6.5% 0 0 -3%;align-self:flex-start}
+  .bike figcaption{position:static;padding:0 0 0 calc(3% + max(5vw,18px))}
+  .intro{align-self:stretch;margin-top:0;padding:18px max(5vw,18px) 48px}
   .about{grid-template-columns:1fr}
   .waq .words{position:static;width:auto;padding:52px max(5vw,18px) 20px}
 }
 @media(max-width:700px){
   body{font-size:16px}
+  nav{gap:0;flex-wrap:nowrap;justify-content:space-between;font-size:clamp(14px,4.3vw,17px)}
+  .crafts{grid-template-columns:1fr;gap:26px}
   .head{grid-template-columns:1fr}
   .wall{grid-template-columns:1fr 1fr}
+  .axes{width:68px;height:68px}.spin figcaption{gap:12px 20px}.spin figcaption>span:first-of-type{order:-1;width:100%;text-align:center}
   .wall .big .shot{flex:none;aspect-ratio:1}.film .big .shot{aspect-ratio:16/10}
   .three .first{grid-column:span 2}
   .wall figcaption{padding:9px 12px 13px}
   .ar .top{grid-template-columns:1fr;padding-right:max(5vw,18px)}.ar .top div{padding-bottom:0}
   .ar .top img{width:112%}
+  .spin{padding:22px 0 8px}.stage{width:106%;margin-left:-3%}
   .facts{grid-template-columns:1fr 1fr;padding-top:36px}
   .clips{grid-template-columns:1fr 1fr;gap:22px 12px}.clips figure{grid-column:span 1}.clips .lead,.clips .wide{grid-column:span 2;grid-row:auto}
   .play::before{left:8px;bottom:8px;width:44px;height:44px}.play::after{left:24px;bottom:21px}
@@ -151,6 +184,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   .contact{grid-template-columns:1fr}.contact img{aspect-ratio:16/10}
   .rows div{grid-template-columns:1fr}
 }
+.nb{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -159,20 +193,21 @@ dialog button:hover{background:#fff;color:#0b0b0b}
 
 <header class="hero">
   <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#animation">Animation</a>
+    <a href="#work">3D work</a>
+    <a href="#video">Video</a>
+    <a href="#design">Design</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
-  <div class="intro">
-    <h1>Olanrewaju Ogunniran</h1>
-    <p>I&rsquo;m a freelance 3D artist with a degree in materials engineering. I make product renders, cutaways, AR-ready models and animation, and I&rsquo;m available now for remote work.</p>
-    <p class="cta"><a class="btn" href="#contact">Contact me</a> <a href="#work">See the work</a></p>
-  </div>
+  <h1 class="name"><img src="img/name/06.webp" width="1400" height="406" alt="Olanrewaju Ogunniran" fetchpriority="high"></h1>
   <figure class="bike">
-    <img src="img/bike-1000.webp" srcset="img/bike-1000.webp 1000w, img/bike-1920.webp 1920w" sizes="(max-width:900px) 106vw, 69vw" width="1920" height="1080" alt="Render of a blue Fischer Viator e-bike with black mudguards and a rear rack against a teal backdrop" fetchpriority="high">
+    <img src="img/bike-cut-1000.webp" srcset="img/bike-cut-1000.webp 1000w, img/bike-cut-1920.webp 1920w" sizes="(max-width:900px) 106vw, 69vw" width="1920" height="1080" alt="Render of a blue Fischer Viator e-bike with black mudguards and a rear rack against a teal backdrop" fetchpriority="high">
     <figcaption>Fischer Viator 8.0i e-bike</figcaption>
   </figure>
+  <div class="intro">
+    <p>I&rsquo;m a freelance 3D artist, graphic designer and video editor. I make product renders, animation, <span class="nb">AR-ready</span> models and campaign graphics, and I&rsquo;m available now for remote work.</p>
+    <p class="cta"><a class="btn" href="#contact">Contact me</a> <a href="#work">See the work</a></p>
+  </div>
 </header>
 
 <main>
@@ -238,6 +273,14 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     </div>
     <img src="img/glasses-900.webp" srcset="img/glasses-900.webp 900w, img/glasses-1800.webp 1800w" sizes="(max-width:700px) 112vw, 66vw" width="1800" height="1009" alt="Render of dark gray Rokid AR glasses seen from the front left" loading="lazy">
   </div>
+  <figure class="spin">
+    <div class="stage" id="stage"><img src="img/spin/104.webp" width="1400" height="560" alt="Render of black Rokid Max 2 AR glasses seen from the front left" draggable="false" loading="lazy"></div>
+    <figcaption>
+      <svg class="axes" id="axes" viewBox="0 0 84 84" aria-hidden="true"></svg>
+      <span>Rokid Max 2. Drag to turn them around.</span>
+      <span class="skin" role="group" aria-label="Surface"><button type="button" aria-pressed="true" value="spin">Render</button><button type="button" aria-pressed="false" value="clay">Clay</button></span>
+    </figcaption>
+  </figure>
   <ul class="facts">
     <li><b>5</b> GLB product models, delivered with preview renders</li>
     <li><b>15 MB</b> size limit, met by every model</li>
@@ -252,6 +295,20 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     <p>Product visuals and social media designs made on contract for Hexabug Technologies in Estonia, 2025 to 2026. I also built and optimized a 3D model of the tablet for AR viewing.</p>
   </div>
   <a class="shot" href="img/waqtly-three-2000.webp" data-cap="Waqtly tablets in black and white"><img src="img/waqtly-three-1000.webp" srcset="img/waqtly-three-1000.webp 1000w, img/waqtly-three-2000.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Render of three Waqtly tablets, two showing their screens and one showing its stand, on a pale blue studio floor" loading="lazy"></a>
+  <div class="wall three tall">
+    <figure class="first" style="--c:#150903;--t:#fff">
+      <a class="shot" href="img/waqtly-car-1400.webp"><img src="img/waqtly-car-800.webp" srcset="img/waqtly-car-800.webp 800w, img/waqtly-car-1400.webp 1400w" sizes="(max-width:700px) 100vw, 33vw" width="1400" height="1750" alt="Render of a black Waqtly tablet propped on the console of a car with tan leather seats" loading="lazy"></a>
+      <figcaption>In a car</figcaption>
+    </figure>
+    <figure style="--c:#2b2b2b;--t:#fff">
+      <a class="shot" href="img/waqtly-stone-1400.webp"><img src="img/waqtly-stone-800.webp" srcset="img/waqtly-stone-800.webp 800w, img/waqtly-stone-1400.webp 1400w" sizes="(max-width:700px) 50vw, 33vw" width="1400" height="1750" alt="Render of a black Waqtly tablet on a stone mosaic ledge, with bands of light across wooden slats behind it" loading="lazy"></a>
+      <figcaption>On a stone ledge</figcaption>
+    </figure>
+    <figure style="--c:#74512c;--t:#fff">
+      <a class="shot" href="img/waqtly-lounge-1400.webp"><img src="img/waqtly-lounge-800.webp" srcset="img/waqtly-lounge-800.webp 800w, img/waqtly-lounge-1400.webp 1400w" sizes="(max-width:700px) 50vw, 33vw" width="1400" height="1750" alt="Render of a wood-framed Waqtly tablet on a round side table beside a steaming cup and an armchair" loading="lazy"></a>
+      <figcaption>Beside an armchair</figcaption>
+    </figure>
+  </div>
   <div class="wall tall">
     <figure style="--c:#a39d94;--t:#10222b">
       <a class="shot" href="img/waqtly-wall-1200.webp"><img src="img/waqtly-wall-700.webp" srcset="img/waqtly-wall-700.webp 700w, img/waqtly-wall-1200.webp 1200w" sizes="(max-width:700px) 50vw, 25vw" width="1200" height="1500" alt="Render of a Waqtly tablet mounted on a textured wall in a sunlit living room" loading="lazy"></a>
@@ -272,48 +329,48 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   </div>
 </section>
 
-<section class="black" id="animation">
+<section class="black" id="video">
   <div class="head">
-    <h2>Animation</h2>
+    <h2>Animation and video editing</h2>
     <p>Product films, assembly guides and motion graphics. These clips play without sound.</p>
   </div>
   <div class="clips">
     <figure class="lead">
-      <div class="clip"><video src="video/steelchimp.mp4" poster="img/clip-steelchimp.webp" preload="none" controls playsinline muted></video></div>
-      <figcaption>SteelChimp overhead storage, installation guide</figcaption>
-    </figure>
-    <figure class="wide">
-      <div class="clip"><video src="video/airofit.mp4" poster="img/clip-airofit.webp" preload="none" controls playsinline muted></video></div>
-      <figcaption>Airofit breathing trainer and app</figcaption>
-    </figure>
-    <figure>
       <div class="clip"><video src="video/lipgloss.mp4" poster="img/clip-lipgloss.webp" preload="none" controls playsinline muted></video></div>
       <figcaption>Andrea Rif lip gloss</figcaption>
     </figure>
-    <figure>
+    <figure class="wide">
       <div class="clip"><video src="video/dumbbells.mp4" poster="img/clip-dumbbells.webp" preload="none" controls playsinline muted></video></div>
-      <figcaption>Tyga Fitness dumbbell assembly</figcaption>
+      <figcaption>TYGA Fitness dumbbell assembly</figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="video/farlo.mp4" poster="img/clip-farlo.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Farlo payment cards</figcaption>
     </figure>
     <figure>
       <div class="clip"><video src="video/bangles.mp4" poster="img/clip-bangles.webp" preload="none" controls playsinline muted></video></div>
       <figcaption>Gold and silver bangles</figcaption>
     </figure>
     <figure>
-      <div class="clip"><video src="video/farlo.mp4" poster="img/clip-farlo.webp" preload="none" controls playsinline muted></video></div>
-      <figcaption>Farlo payment cards</figcaption>
+      <div class="clip"><video src="video/airofit.mp4" poster="img/clip-airofit.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>Airofit breathing trainer and app</figcaption>
+    </figure>
+    <figure>
+      <div class="clip"><video src="video/steelchimp.mp4" poster="img/clip-steelchimp.webp" preload="none" controls playsinline muted></video></div>
+      <figcaption>SteelChimp overhead storage, installation guide</figcaption>
     </figure>
   </div>
 </section>
 
-<section>
+<section id="design">
   <div class="head">
-    <h2>Brand and social graphics</h2>
-    <p>3D illustrations, emblems and scenes for launches, campaigns and social channels.</p>
+    <h2>Graphic design</h2>
+    <p>3D illustrations, emblems, posters and social media graphics for brands, launches and events.</p>
   </div>
   <div class="wall film">
-    <figure class="big" style="--c:#132113;--t:#fff">
-      <a class="shot" href="img/bardi-1600.webp"><img src="img/bardi-800.webp" srcset="img/bardi-800.webp 800w, img/bardi-1600.webp 1600w" sizes="(max-width:700px) 100vw, 50vw" width="1600" height="1067" alt="3D illustration of a white and green factory board with pipes marked supply and borrow around the Bardi logo" loading="lazy"></a>
-      <figcaption>Bardi, explainer scene</figcaption>
+    <figure class="big" style="--c:#0c0d13;--t:#fff">
+      <a class="shot" href="img/spotify-1600.webp"><img src="img/spotify-tile-800.webp" srcset="img/spotify-tile-800.webp 800w, img/spotify-tile-1330.webp 1330w" sizes="(max-width:700px) 100vw, 50vw" width="1330" height="887" alt="3D render of the Spotify icon in bright green, set in a glossy black ring with dark bubbles floating around it" loading="lazy"></a>
+      <figcaption>Spotify icon in 3D</figcaption>
     </figure>
     <figure style="--c:#2f43c4;--t:#fff">
       <a class="shot" href="img/rocket-1600.webp"><img src="img/rocket-800.webp" srcset="img/rocket-800.webp 800w, img/rocket-1600.webp 1600w" sizes="(max-width:700px) 50vw, 25vw" width="1600" height="900" alt="Launch graphic with a pink 3D rocket rising from blue blocks" loading="lazy"></a>
@@ -332,37 +389,65 @@ dialog button:hover{background:#fff;color:#0b0b0b}
       <figcaption>City street, night</figcaption>
     </figure>
   </div>
+  <div class="wall posters">
+    <figure style="--c:#4d4d4d;--t:#fff">
+      <a class="shot" href="img/airbuds-1600.webp"><img src="img/airbuds-800.webp" srcset="img/airbuds-800.webp 800w, img/airbuds-1600.webp 1600w" sizes="50vw" width="1600" height="1600" alt="Poster for dot AirBuds 301: black earbuds above their open case inside a glowing dial, with four features listed below" loading="lazy"></a>
+      <figcaption>dot AirBuds 301, product poster</figcaption>
+    </figure>
+    <figure style="--c:#58241d;--t:#fff">
+      <a class="shot" href="img/energy-1080.webp"><img src="img/energy-700.webp" srcset="img/energy-700.webp 700w, img/energy-1080.webp 1080w" sizes="50vw" width="1080" height="1080" alt="Event poster with the date 30 May 2024 in large cream letters over a red-brown photo of a river and power lines" loading="lazy"></a>
+      <figcaption>Renewable energy talk, event poster</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="about pad" id="about">
-  <div>
+<section id="about">
+  <div class="head">
     <h2>About me</h2>
-    <p>I&rsquo;ve freelanced since 2021, through Upwork and directly with clients. I work closely with engineers to turn technical requirements into accurate 2D and 3D designs, and my manufacturing training means I design with production in mind.</p>
+    <p>I&rsquo;ve freelanced since 2021, through Upwork and directly with clients. I can take a product from a 3D model to finished renders, then edit the film and design the graphics around it.</p>
+  </div>
+  <div class="crafts">
+    <div>
+      <h3>3D visualization</h3>
+      <p>Product renders, cutaways, animation and <span class="nb">AR-ready</span> models.</p>
+      <p class="kit">Blender, Adobe Substance, Unreal Engine</p>
+    </div>
+    <div>
+      <h3>Video editing</h3>
+      <p>Product films, assembly guides and motion graphics.</p>
+      <p class="kit">After Effects, Premiere Pro, DaVinci Resolve</p>
+    </div>
+    <div>
+      <h3>Graphic design</h3>
+      <p>Posters, social media graphics and website visuals.</p>
+      <p class="kit">Photoshop</p>
+    </div>
+  </div>
+  <div class="about pad">
+  <div>
     <h3>I also take on</h3>
     <ul>
-      <li>CAD models and technical drawings</li>
       <li>Models optimized for 3D printing</li>
-      <li>Casting simulation, with Altair&rsquo;s Inspire for Casting certificate (2024)</li>
-      <li>Video editing and motion graphics</li>
       <li>Review of 3D and design work for AI training</li>
+      <li>CAD models and technical drawings, in SolidWorks and AutoCAD</li>
+      <li>Casting simulation, with Altair&rsquo;s Inspire for Casting certificate (2024)</li>
     </ul>
-    <h3>Tools</h3>
-    <p style="margin-top:0">Blender, Adobe Substance, Photoshop, After Effects, Premiere Pro, DaVinci Resolve, Unreal Engine, SolidWorks, AutoCAD, Altair Inspire Cast</p>
-  </div>
-  <div class="right">
-    <h3>Experience</h3>
-    <dl class="rows">
-      <div><dt>2021 to now</dt><dd>Freelance 3D artist and technical designer <span>Upwork and direct clients</span></dd></div>
-      <div><dt>2026</dt><dd>AI reviewer, 3D and design work <span>Contract, AI training projects</span></dd></div>
-      <div><dt>2025 to 2026</dt><dd>3D generalist and designer <span>Hexabug Technologies O&Uuml;, Estonia</span></dd></div>
-      <div><dt>2025 to 2026</dt><dd>Fabrication, CAD, machining and graphic design <span>Central Technological Laboratory and Workshops, Obafemi Awolowo University</span></dd></div>
-      <div><dt>2023</dt><dd>Industrial trainee, six months <span>Nigeria Machine Tools Ltd, Osogbo</span></dd></div>
-    </dl>
     <h3>Education and membership</h3>
     <dl class="rows">
-      <div><dt>2026</dt><dd>Member, The Nigerian Society of Engineers</dd></div>
       <div><dt>2024</dt><dd>B.Sc. (Hons) Materials Science and Engineering <span>Obafemi Awolowo University</span></dd></div>
+      <div><dt>2026</dt><dd>Member, The Nigerian Society of Engineers</dd></div>
     </dl>
+  </div>
+  <div>
+    <h3>Experience</h3>
+    <dl class="rows">
+      <div><dt>2021 to now</dt><dd>Freelance 3D artist and designer <span>Upwork and direct clients</span></dd></div>
+      <div><dt>2026</dt><dd>AI reviewer, 3D and design work <span>Contract, AI training projects</span></dd></div>
+      <div><dt>2025 to 2026</dt><dd>3D generalist and designer <span>Hexabug Technologies O&Uuml;, Estonia</span></dd></div>
+      <div><dt>2025 to 2026</dt><dd>Graphic design, CAD, machining and fabrication <span>Central Technological Laboratory and Workshops, Obafemi Awolowo University</span></dd></div>
+      <div><dt>2023</dt><dd>Industrial trainee, six months <span>Nigeria Machine Tools Ltd, Osogbo</span></dd></div>
+    </dl>
+  </div>
   </div>
 </section>
 </main>
@@ -370,7 +455,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
 <footer class="contact" id="contact">
   <div class="pad">
     <h2>Contact me</h2>
-    <p>Tell me about your product and what you need. I&rsquo;m in Ile-Ife, Nigeria (UTC+1) and keep flexible hours for clients in the US, Europe and Asia.</p>
+    <p>Tell me about your product and what you need. I work remotely and keep flexible hours for clients in the US, Europe and Asia.</p>
     <p><a class="big-link" href="mailto:olanrewajuogunniran1@gmail.com" id="mail">olanrewajuogunniran1@gmail.com</a><br>
     <a class="big-link" href="tel:+2348036736559">+234 803 673 6559</a></p>
     <p><button class="btn" id="copy" type="button">Copy email address</button></p>
@@ -391,6 +476,50 @@ dialog button:hover{background:#fff;color:#0b0b0b}
 
 <script>
 {
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const picture = (src, onload) => Object.assign(new Image(), {onload, src}), two = n => String(n).padStart(2, '0');
+
+  // The name turns with the mouse. Its 25 views load after the page has finished loading.
+  const hero = document.querySelector('.hero'), name = hero.querySelector('.name'), bike = hero.querySelector('.bike img');
+  if (!calm) {
+    const REST = 6, views = [], face = document.createElement('canvas'), brush = face.getContext('2d');
+    let x = 0, y = 0, toX = 0, toY = 0, seen = REST, going = false;
+    face.width = 1400; face.height = 406;
+    const step = () => {
+      x += (toX - x) * .1; y += (toY - y) * .1;
+      const down = Math.min(scrollY, innerHeight) * .2;
+      name.style.transform = `translate3d(${x * 10}px,${y * 5 + down}px,0)`;
+      bike.style.transform = `translate3d(${x * -16}px,${y * -8}px,0)`;
+      const v = views[Math.round(x < 0 ? REST + x * REST : REST + x * (24 - REST))];
+      if (v && v !== seen && v.complete && v.naturalWidth) {
+        brush.clearRect(0, 0, 1400, 406);
+        brush.drawImage(seen = v, 0, 0);
+        if (!face.parentNode) { name.append(face); name.querySelector('img').style.opacity = 0; }
+      }
+      going = Math.abs(toX - x) + Math.abs(toY - y) > .002;
+      if (going) requestAnimationFrame(step);
+    };
+    const move = () => { if (!going) { going = true; requestAnimationFrame(step); } };
+    addEventListener('scroll', () => { if (scrollY < innerHeight) move(); }, {passive: true});
+    if (mouse) {
+      const ready = () => { for (let i = 0; i < 25; i++) views[i] = picture(`img/name/${two(i)}.webp`, move); };
+      if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+      hero.addEventListener('pointermove', e => { toX = e.clientX / innerWidth * 2 - 1; toY = e.clientY / hero.clientHeight * 2 - 1; move(); });
+      hero.addEventListener('pointerleave', () => { toX = toY = 0; move(); });
+    }
+  }
+
+  // Pictures tilt towards the mouse
+  if (mouse) for (const a of document.querySelectorAll('.shot')) {
+    a.addEventListener('pointermove', e => {
+      const r = a.getBoundingClientRect();
+      a.style.setProperty('--x', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      a.style.setProperty('--y', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      a.classList.add('on');
+    });
+    a.addEventListener('pointerleave', () => a.classList.remove('on'));
+  }
+
   // Large view for every image marked class="shot"
   const box = document.getElementById('box'), pic = box.querySelector('img'), cap = box.querySelector('p');
   const shots = [...document.querySelectorAll('.shot')];
@@ -423,7 +552,106 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     v.after(b);
     b.onclick = () => { b.remove(); v.controls = true; v.focus(); v.play().catch(() => {}); };
     v.addEventListener('play', () => clips.forEach(o => o !== v && o.pause()));
+    if (mouse && !calm) {
+      // Pointing at a clip previews it
+      const tile = v.closest('.clip');
+      tile.addEventListener('pointerenter', () => { if (b.isConnected) { tile.classList.add('live'); v.play().catch(() => {}); } });
+      tile.addEventListener('pointerleave', () => { if (b.isConnected) { tile.classList.remove('live'); v.pause(); } });
+    }
   }
+
+  // Glasses that turn: 120 renders, 3 degrees apart, and the same again in clay.
+  // Every eighth picture loads first, so turning works at once and then gets smoother.
+  const stage = document.getElementById('stage'), axes = document.getElementById('axes'), N = 120, START = 104;
+  const gap = navigator.connection?.saveData ? 4 : matchMedia('(max-width:700px)').matches ? 2 : 1;
+  const board = document.createElement('canvas'), pen = board.getContext('2d', {alpha: false}), sets = {spin: [], clay: []};
+  let set = 'spin', byPage = START, byHand = 0, turn = START, drawn = 'spin' + START, speed = 0, ease = .3, hand = null, frame = 0;
+  board.width = 1400; board.height = 560;
+  const wrap = i => ((Math.round(i) % N) + N) % N;
+  const ready = i => { const p = sets[set][i]; return p && p.complete && p.naturalWidth; };
+  const loadAll = () => { for (const [from, every] of [[0, 8], [4, 8], [2, 4], [1, 2]]) if (from % gap === 0) for (let i = from; i < N; i += every) sets[set][i] ||= picture(`img/${set}/${String(i).padStart(3, '0')}.webp`, paint); };
+  // The axis marker works like the one in Blender's viewport: press a ball to see that side
+  const drawAxes = t => {
+    const c = Math.cos(t), s = Math.sin(t), balls = [];
+    for (const [n, color, ax, ay, az, plus, minus] of [['X', '#ff4d5e', 1, 0, 0, 90, 30], ['Y', '#8fd32f', 0, 1, 0, 60, 0], ['Z', '#4a9dff', 0, 0, 1]]) for (const k of [1, -1]) {
+      const wx = k * (ax * c - ay * s), wy = k * (ax * s + ay * c), wz = k * az;
+      balls.push([-wy * .98 + wz * .17, 42 + 29 * wx, 42 - 29 * (wz * .98 + wy * .17), n, color, k, k > 0 ? plus : minus]);
+    }
+    axes.innerHTML = '<circle cx="42" cy="42" r="42" fill="#10222b"/>' + balls.sort((a, b) => a[0] - b[0]).map(([, px, py, n, color, k, go]) =>
+      `<g${go === undefined ? '' : ` data-go="${go}"`}>${k > 0 ? `<line x1="42" y1="42" x2="${px}" y2="${py}" stroke="${color}" stroke-width="2.5"/>` : ''}<circle cx="${px}" cy="${py}" r="${k > 0 ? 9 : 7}" fill="${k > 0 ? color : '#10222b'}" stroke="${color}" stroke-width="2"/>${k > 0 ? `<text x="${px}" y="${py + 4.2}" text-anchor="middle" font-size="12" font-weight="750" fill="#10222b">${n}</text>` : ''}</g>`).join('');
+  };
+  function paint() {
+    const want = wrap(turn);
+    let i = -1;
+    for (let d = 0; d <= N / 2 && i < 0; d++) i = ready(wrap(want + d)) ? wrap(want + d) : ready(wrap(want - d)) ? wrap(want - d) : -1;
+    drawAxes(turn * Math.PI * 2 / N);
+    stage.setAttribute('aria-valuenow', want * 3);
+    stage.setAttribute('aria-valuetext', `Turned ${want * 3} degrees`);
+    if (i < 0 || set + i === drawn) return;
+    drawn = set + i;
+    pen.drawImage(sets[set][i], 0, 0);
+    if (!board.parentNode) stage.append(board);
+  }
+  let last = 0;
+  const run = now => {
+    const ms = Math.min(now - last, 50);
+    last = now;
+    if (speed) { byHand += speed * ms; speed *= Math.exp(-ms / 320); if (Math.abs(speed) < .002) speed = 0; }
+    const left = byPage + byHand - turn;
+    turn += calm || hand || speed ? left : left * ease;
+    paint();
+    frame = speed || Math.abs(left) > .05 ? requestAnimationFrame(run) : 0;
+  };
+  const follow = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(run); } };
+  const turnTo = i => { speed = 0; ease = .13; byHand += ((i - byPage - byHand) % N + N * 1.5) % N - N / 2; loadAll(); follow(); };
+  for (const [k, v] of Object.entries({role: 'slider', tabindex: 0, 'aria-label': 'Turn the glasses', 'aria-valuemin': 0, 'aria-valuemax': 357})) stage.setAttribute(k, v);
+  stage.addEventListener('focus', loadAll);
+  stage.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    loadAll();
+    stage.setPointerCapture(e.pointerId);
+    hand = {x: e.clientX, t: e.timeStamp};
+    speed = 0;
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!hand) return;
+    const by = (e.clientX - hand.x) * N / Math.max(stage.clientWidth, 520), ms = Math.max(e.timeStamp - hand.t, 1);
+    byHand += by;
+    hand = {x: e.clientX, t: e.timeStamp, speed: (hand.speed || 0) * .6 + by / ms * .4};
+    follow();
+  });
+  const drop = e => {
+    if (hand && e.type === 'pointerup' && !calm && e.timeStamp - hand.t < 60) { speed = hand.speed || 0; follow(); }
+    hand = null;
+  };
+  stage.addEventListener('pointerup', drop);
+  stage.addEventListener('pointercancel', drop);
+  stage.addEventListener('keydown', e => {
+    const by = {ArrowRight: 4, ArrowUp: 4, ArrowLeft: -4, ArrowDown: -4, PageUp: 15, PageDown: -15}[e.key];
+    if (!by && e.key !== 'Home') return;
+    e.preventDefault();
+    if (e.key === 'Home') return turnTo(START);
+    speed = 0; ease = .3; byHand += by;
+    follow();
+  });
+  axes.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) turnTo(+g.dataset.go); });
+  for (const b of document.querySelectorAll('.skin button')) b.onclick = () => {
+    set = b.value;
+    document.querySelectorAll('.skin button').forEach(o => o.setAttribute('aria-pressed', o === b));
+    loadAll();
+    paint();
+  };
+  // They also turn as the page scrolls past
+  const pass = () => {
+    const r = stage.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    byPage = START - ((r.top + r.height / 2) / innerHeight - .5) * 40;
+    ease = .3;
+    follow();
+  };
+  new IntersectionObserver(([seen], watch) => { if (seen.isIntersecting) { watch.disconnect(); loadAll(); } }, {rootMargin: '500px'}).observe(stage);
+  if (!calm) { addEventListener('scroll', pass, {passive: true}); pass(); }
+  paint();
 
   // Copy the email address
   const copy = document.getElementById('copy'), mail = document.getElementById('mail');
