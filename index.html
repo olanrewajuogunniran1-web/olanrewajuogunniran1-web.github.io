@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Olanrewaju Ogunniran, 3D artist</title>
-<meta name="claude:search" content="Portfolio website of a freelance 3D artist, graphic designer and video editor. Visitors browse 3D renders, cutaways and exploded views, turn a pair of AR glasses around by dragging, play animation clips, open any image large, and find an email address and phone number to hire from. A small yellow 3D name beside a large e-bike render on teal, then dark, black and yellow bands with padded picture cards. Also: 3D artist portfolio, product visualization showcase.">
+<meta name="claude:search" content="Portfolio website of a freelance 3D artist, graphic designer and video editor. Visitors browse 3D renders, cutaways and exploded views, turn a pair of AR glasses around by dragging, move a light over an e-bike close-up, play animation clips, open any image large, and find an email address and phone number to hire from. A small yellow 3D name beside a large e-bike render on teal, then dark, black and yellow bands with padded picture cards. Also: 3D artist portfolio, product visualization showcase.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Freelance 3D artist, graphic designer and video editor. 3D renders, animation, video editing, graphics, and 3D models for AR and printing.">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 @font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 
 /* Colors. Teal is the backdrop of the bike render, so the image and the page share one field. */
-:root{color-scheme:dark;--teal:#2f5b6f;--black:#0b0b0b;--yellow:#ffd21f;--dark:#10222b;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#35505d;--edge:max(5vw,18px);--gap:clamp(10px,1.6vw,22px);--r:10px}
+:root{color-scheme:dark;--teal:#2f5b6f;--black:#0b0b0b;--yellow:#ffd21f;--dark:#10222b;--paper:#10222b;--ink:#eef4f6;--soft:#a9bcc5;--line:#35505d;--edge:max(3.8vw,16px);--gap:clamp(8px,1.15vw,16px);--r:10px}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -37,13 +37,13 @@ p{margin:0;max-width:62ch;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:9;background:var(--yellow);color:var(--dark);padding:10px 16px}
-.pad{padding:clamp(48px,6.5vw,96px) max(5vw,18px)}
-.head{display:grid;grid-template-columns:1fr 1fr;gap:14px 48px;align-items:end;padding:clamp(52px,7vw,104px) max(5vw,18px) clamp(26px,3vw,44px)}
+.pad{padding:clamp(48px,6.5vw,96px) var(--edge)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:14px 48px;align-items:end;padding:clamp(52px,7vw,104px) var(--edge) clamp(26px,3vw,44px)}
 .black{background:var(--black);color:#fff}
 
 /* Opening */
 .hero{position:relative;background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,35vw) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;min-height:min(100svh,55vw);padding:72px 0 28px;overflow:hidden}
-nav{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 28px;padding:14px max(5vw,18px);z-index:2}
+nav{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 28px;padding:14px var(--edge);z-index:2}
 nav a{padding:11px 0;white-space:nowrap;text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
 /* The name is a 3D render, shot from 25 camera angles, so it can turn with the mouse */
 .name{grid-area:2/1;position:relative;width:33.6vw;aspect-ratio:1000/290;margin-left:calc(var(--edge) - 1.97vw)}
@@ -62,7 +62,7 @@ nav a{padding:11px 0;white-space:nowrap;text-decoration:none;font-weight:550}nav
 /* Image walls: each caption sits on the color of its own render's backdrop */
 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);padding:0 var(--edge)}
 .wall+.wall{margin-top:var(--gap)}
-section>.wall:last-child{padding-bottom:clamp(56px,7vw,104px)}
+section>.wall:last-child{padding-bottom:clamp(50px,6vw,92px)}
 .wall figure{margin:0;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:var(--c);color:var(--t)}
 .shot{display:block;flex:none;overflow:hidden;cursor:zoom-in}
 .shot:focus-visible{outline-offset:-4px}
@@ -74,12 +74,11 @@ section>.wall:last-child{padding-bottom:clamp(56px,7vw,104px)}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tall .shot{aspect-ratio:4/5}
 .wall .full{grid-column:1/-1}.wall .full .shot,.waq .main{aspect-ratio:16/9}
-/* Graphic design: one lead with two beside it, then a row of squares */
-.mix{grid-template-columns:repeat(12,minmax(0,1fr))}
-.mix figure{grid-column:span 3}.mix .side{grid-column:span 4}.mix .side .shot{aspect-ratio:16/9}
-.mix .big{grid-column:span 8}.mix .big .shot{flex:none;aspect-ratio:16/9}
-.mix .big figcaption{flex:1;display:flex;flex-direction:column;justify-content:center}
-.mix .big span{font-size:14px;opacity:.85}
+/* Graphic design: rows of whole pictures, all as tall as each other. --a is a picture's shape, --s adds up its row, --n counts the row's gaps */
+.mix{display:flex;flex-wrap:wrap}
+.mix figure{width:calc((100% - var(--n)*var(--gap))*var(--a)/var(--s) - .05px)}
+.mix .shot{flex:none;aspect-ratio:var(--a)}
+
 
 /* With a mouse, each picture tilts inside its frame and catches the light */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
@@ -96,13 +95,13 @@ section>.wall:last-child{padding-bottom:clamp(56px,7vw,104px)}
 .ar .top div{padding-block:clamp(48px,6vw,88px)}
 .ar .top p{margin-top:18px}
 .ar .top img{width:100%;padding-block:clamp(24px,4vw,56px)}
-.facts{list-style:none;margin:0;padding:0 max(5vw,18px) clamp(48px,6vw,84px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.facts{list-style:none;margin:0;padding:0 var(--edge) clamp(48px,6vw,84px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
 .facts b{display:block;font-size:clamp(34px,4.4vw,60px);font-stretch:125%;font-weight:750;line-height:1.1;letter-spacing:-.02em}
 
 .ar :focus-visible{outline-color:var(--dark)}
 
 /* Glasses that turn: 120 renders, 3 degrees apart, drawn as the visitor drags */
-.spin{margin:0;padding:0 max(5vw,18px) clamp(44px,5.5vw,76px)}
+.spin{margin:0;padding:0 var(--edge) clamp(44px,5.5vw,76px)}
 .stage{position:relative;max-width:1120px;margin:0 auto;aspect-ratio:5/2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .stage:active{cursor:grabbing}
 .stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
@@ -114,13 +113,13 @@ section>.wall:last-child{padding-bottom:clamp(56px,7vw,104px)}
 .skin button[aria-pressed=true]:focus-visible{outline-color:var(--yellow)}
 
 /* Waqtly */
-.waq{background:#b3bfcc;color:var(--dark);position:relative;padding-top:clamp(28px,5vw,72px)}
+.waq{background:#b3bfcc;color:var(--dark);position:relative;padding-top:var(--edge)}
 .waq .main{margin:0 var(--edge) var(--gap);border-radius:var(--r)}
-.waq .words{position:absolute;left:calc(var(--edge) + clamp(20px,2.6vw,44px));top:calc(clamp(28px,5vw,72px) + clamp(20px,2.8vw,48px));width:27vw;z-index:1;pointer-events:none}
+.waq .words{position:absolute;left:calc(var(--edge) + clamp(20px,2.6vw,44px));top:calc(var(--edge) + clamp(20px,2.8vw,48px));width:27vw;z-index:1;pointer-events:none}
 .waq .words p{margin-top:16px}
 
 /* Animation */
-.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px;padding:0 max(5vw,18px) clamp(56px,7vw,104px)}
+.clips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px var(--gap);padding:0 var(--edge) clamp(50px,6vw,92px)}
 .clips figure{margin:0;grid-column:span 2}
 .clips .lead{grid-column:span 4;grid-row:span 2}
 .clips .half{grid-column:span 3}
@@ -134,23 +133,29 @@ section>.wall:last-child{padding-bottom:clamp(56px,7vw,104px)}
 .clip.live .play::before,.clip.live .play::after{opacity:0}.play:hover::before{background:#fff}.play:focus-visible{outline-offset:-4px}
 
 /* About */
-.crafts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);padding:0 max(5vw,18px)}
+.crafts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);padding:0 var(--edge)}
 .crafts h3{margin:0 0 12px;font-size:clamp(23px,2.55vw,38px);font-stretch:125%;font-weight:750;line-height:1.08;letter-spacing:-.015em;color:var(--yellow)}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(40px,7vw,110px)}
 .about .cad{margin-bottom:34px}.cad h3{font-size:clamp(20px,1.75vw,25px);font-stretch:125%;font-weight:700;line-height:1.15}.kit{margin-top:8px;color:var(--soft);font-size:15.5px}
-.about ul{margin:0;padding-left:1.1em}.about li{padding:3px 0}.about ul+h3{margin-top:34px}
+.about p+h3{margin-top:34px}
 .rows{margin:0;border-top:1px solid var(--line)}
 .rows div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
 .rows dt{color:var(--soft);font-variant-numeric:tabular-nums}.rows dd{margin:0}.rows span{display:block;color:var(--soft);font-size:15.5px}
 
 /* Contact */
-.contact{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.contact .pad{align-self:center}
+.contact{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(46vw,92svh);position:relative;overflow:hidden}
+.contact .pad{align-self:center;position:relative;z-index:2}
 .contact p{margin-top:18px}
-.big-link{font-size:clamp(18px,2.35vw,31px);font-weight:650;font-stretch:112%;overflow-wrap:anywhere;line-height:1.3}
+.big-link{font-size:clamp(16px,2.35vw,31px);font-weight:650;font-stretch:112%;overflow-wrap:anywhere;line-height:1.3}
 .links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:26px}.links a{padding:10px 0}
-.contact .pic{padding:clamp(24px,5vw,72px) var(--edge) clamp(24px,5vw,72px) 0}
-.contact img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+/* The last picture is lit on the page (see "light" in the script). The plain picture shows where that can't run. */
+.contact .pic{margin:0;position:relative;touch-action:pan-y}
+.contact .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:show .7s}
+@keyframes show{from{opacity:0}}
+.contact .pic figcaption{position:absolute;right:16px;bottom:16px;z-index:2;font-size:14px;line-height:1.35;padding:7px 12px;border-radius:6px;background:rgb(11 24 31/.72);pointer-events:none;display:none}
+.lit .pic figcaption{display:block}.lit .pic img{opacity:0}
+.lamp{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:1;pointer-events:none;filter:drop-shadow(0 0 3px rgb(0 0 0/.55))}
 .contact small{display:block;margin-top:34px;font-size:14px;opacity:.9}
 
 /* Large view */
@@ -169,7 +174,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   .bike figcaption{position:static;padding:0 0 0 calc(3% + var(--edge))}
   .intro{align-self:stretch;padding:18px var(--edge) 48px}
   .about{grid-template-columns:1fr}
-  .waq .words{position:static;width:auto;padding:24px var(--edge) 22px}
+  .waq .words{position:static;width:auto;padding:30px var(--edge) 22px}
 }
 @media(max-width:700px){
   body{font-size:16px}
@@ -178,8 +183,9 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   .head{grid-template-columns:1fr}
   .wall{grid-template-columns:1fr 1fr}
   .axes{width:68px;height:68px}.spin figcaption{gap:12px 20px}.spin figcaption>span:first-of-type{order:-1;width:100%;text-align:center}
-  .wall .big .shot{flex:none;aspect-ratio:1}.mix .big .shot{aspect-ratio:16/9}
-  .wall figure{grid-column:span 1}.wall .big{grid-column:span 2;grid-row:auto}.wall .full,.mix .big,.mix .side{grid-column:1/-1}
+  .wall .big .shot{flex:none;aspect-ratio:1}
+  .mix figure{width:calc((100% - var(--pn)*var(--gap))*var(--pa,var(--a))/var(--ps) - .05px)}.mix .shot{aspect-ratio:var(--pa,var(--a))}
+  .wall figure{grid-column:span 1}.wall .big{grid-column:span 2;grid-row:auto}.wall .full{grid-column:1/-1}
   .three .first{grid-column:span 2}
   .wall figcaption{padding:9px 12px 13px}
   .ar .top{grid-template-columns:1fr}.ar .top div{padding-bottom:0}
@@ -189,7 +195,8 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   .play::before{left:8px;bottom:8px;width:44px;height:44px}.play::after{left:24px;bottom:21px}
   .lead .play::before{left:12px;bottom:12px;width:56px;height:56px}.lead .play::after{left:33px;bottom:30px;width:17px;height:20px}
   .clips figcaption{font-size:14px}
-  .contact{grid-template-columns:1fr}.contact .pic{padding:0 var(--edge) 44px}.contact .pad{padding-bottom:36px}.contact img{aspect-ratio:16/10}
+  .big-link{font-size:clamp(16px,5vw,20px)}
+  .contact{grid-template-columns:1fr;min-height:0}.contact .pic{aspect-ratio:1}.contact .pad{padding-bottom:20px}
   .rows div{grid-template-columns:1fr}
 }
 .nb{white-space:nowrap}
@@ -377,35 +384,47 @@ dialog button:hover{background:#fff;color:#0b0b0b}
 <section id="design">
   <div class="head">
     <h2>Graphic design</h2>
-    <p>Launch graphics, posters, emblems and 3D illustrations for brands and social media, made with Photoshop, Illustrator, Canva and Blender.</p>
+    <p>Ads, product flyers, launch graphics, emblems and 3D illustrations, made with Photoshop, Illustrator, Canva and Blender.</p>
   </div>
   <div class="wall mix">
-    <figure class="big" style="--c:#2f43c4;--t:#fff">
-      <a class="shot" href="img/rocket-1600.webp"><img src="img/rocket-800.webp" srcset="img/rocket-800.webp 800w, img/rocket-1600.webp 1600w" sizes="(max-width:700px) 92vw, 60vw" width="1600" height="900" alt="Launch graphic with a pink 3D rocket rising from blue blocks" loading="lazy"></a>
-      <figcaption>AutoMatic, launch announcement <span>Social media graphic, 2021</span></figcaption>
+    <figure style="--c:#2f43c4;--t:#fff;--a:1.778;--s:2.778;--n:1;--ps:1.778;--pn:0">
+      <a class="shot" href="img/rocket-1600.webp"><img src="img/rocket-800.webp" srcset="img/rocket-800.webp 800w, img/rocket-1600.webp 1600w" sizes="(max-width:700px) 92vw, 59vw" width="1600" height="900" alt="Launch graphic with a pink 3D rocket rising from blue blocks" loading="lazy"></a>
+      <figcaption>AutoMatic, launch announcement</figcaption>
     </figure>
-    <figure class="side" style="--c:#2433b4;--t:#fff">
-      <a class="shot" href="img/weekly-1080.webp"><img src="img/weekly-700.webp" srcset="img/weekly-700.webp 700w, img/weekly-1080.webp 1080w" sizes="(max-width:700px) 46vw, 30vw" width="1080" height="607" alt="Weekly update graphic with a 3D clipboard calendar, a pink bell and coins on bright blue" loading="lazy"></a>
-      <figcaption>AutoMatic, weekly update</figcaption>
+    <figure style="--c:#01004e;--t:#fff;--a:1;--s:2.778;--n:1;--ps:1;--pn:0">
+      <a class="shot" href="img/planning-1080.webp"><img src="img/planning-640.webp" srcset="img/planning-640.webp 640w, img/planning-1080.webp 1080w" sizes="(max-width:700px) 92vw, 33vw" width="1080" height="1080" alt="Course graphic for the Collision Institute of Development Studies. It reads Planning and Strategy, beside a photo of a person speaking in a meeting" loading="lazy"></a>
+      <figcaption>Collision Institute, course promo</figcaption>
     </figure>
-    <figure class="side" style="--c:#161b20;--t:#fff">
-      <a class="shot" href="img/emblem-1600.webp"><img src="img/emblem-800.webp" srcset="img/emblem-800.webp 800w, img/emblem-1600.webp 1600w" sizes="(max-width:700px) 46vw, 30vw" width="1600" height="900" alt="3D emblem of the Association of Materials Science and Engineering Students, half gear and half molecule" loading="lazy"></a>
-      <figcaption>Student association emblem</figcaption>
+    <figure style="--c:#2f0862;--t:#fff;--a:0.6096;--s:2.0208;--n:2;--ps:1.3155;--pn:1">
+      <a class="shot" href="img/philomath-762.webp"><img src="img/philomath-480.webp" srcset="img/philomath-480.webp 480w, img/philomath-762.webp 762w" sizes="(max-width:700px) 43vw, 28vw" width="762" height="1250" alt="Graphic for Philomath University. It reads World class university education is here, above a student in a yellow sweater holding a laptop" loading="lazy"></a>
+      <figcaption>Philomath University, promo graphic</figcaption>
     </figure>
-    <figure style="--c:#0c0d13;--t:#fff">
-      <a class="shot" href="img/spotify-1600.webp"><img src="img/spotify-square-560.webp" srcset="img/spotify-square-560.webp 560w, img/spotify-square-1000.webp 1000w" sizes="(max-width:700px) 46vw, 22vw" width="1000" height="1000" alt="3D render of the Spotify icon in bright green, set in a glossy black ring with dark bubbles floating around it" loading="lazy"></a>
-      <figcaption>Spotify icon in 3D</figcaption>
+    <figure style="--c:#0793d8;--t:#04161f;--a:0.7059;--s:2.0208;--n:2;--ps:1.3155;--pn:1">
+      <a class="shot" href="img/prixon-alpha-617.webp"><img src="img/prixon-alpha-400.webp" srcset="img/prixon-alpha-400.webp 400w, img/prixon-alpha-617.webp 617w" sizes="(max-width:700px) 49vw, 32vw" width="617" height="874" alt="Flyer for the Prixon Alpha TV box: the box on a round wooden stand, its features as icons, and an exploded view" loading="lazy"></a>
+      <figcaption>Prixon Alpha TV box, product flyer</figcaption>
     </figure>
-    <figure style="--c:#4d4d4d;--t:#fff">
-      <a class="shot" href="img/airbuds-1600.webp"><img src="img/airbuds-800.webp" srcset="img/airbuds-800.webp 800w, img/airbuds-1600.webp 1600w" sizes="(max-width:700px) 46vw, 22vw" width="1600" height="1600" alt="Poster for dot AirBuds 301: black earbuds above their open case inside a glowing dial, with four features listed below" loading="lazy"></a>
+    <figure style="--c:#1b1a18;--t:#fff;--a:0.7053;--s:2.0208;--n:2;--ps:1.7053;--pn:1">
+      <a class="shot" href="img/prixon-nitro-615.webp"><img src="img/prixon-nitro-400.webp" srcset="img/prixon-nitro-400.webp 400w, img/prixon-nitro-615.webp 615w" sizes="(max-width:700px) 38vw, 32vw" width="615" height="872" alt="Flyer for the Prixon Nitro+ TV box with its remote, a television screen and its features as icons" loading="lazy"></a>
+      <figcaption>Prixon Nitro+ TV box, product flyer</figcaption>
+    </figure>
+    <figure style="--c:#4d4d4d;--t:#fff;--a:1;--s:3.778;--n:2;--ps:1.7053;--pn:1">
+      <a class="shot" href="img/airbuds-1600.webp"><img src="img/airbuds-800.webp" srcset="img/airbuds-800.webp 800w, img/airbuds-1600.webp 1600w" sizes="(max-width:700px) 54vw, 24vw" width="1600" height="1600" alt="Poster for dot AirBuds 301: black earbuds above their open case inside a glowing dial, with four features listed below" loading="lazy"></a>
       <figcaption>dot AirBuds 301, product poster</figcaption>
     </figure>
-    <figure style="--c:#0d2126;--t:#fff">
-      <a class="shot" href="img/city-day-1800.webp"><img src="img/city-day-800.webp" srcset="img/city-day-800.webp 800w, img/city-day-1800.webp 1800w" sizes="(max-width:700px) 82vw, 40vw" width="1800" height="1012" alt="3D city scene with the Statue of Liberty standing in a square of office towers" loading="lazy"></a>
+    <figure style="--c:#161b20;--t:#fff;--a:1.778;--s:3.778;--n:2;--ps:1.778;--pn:0">
+      <a class="shot" href="img/emblem-1600.webp"><img src="img/emblem-800.webp" srcset="img/emblem-800.webp 800w, img/emblem-1600.webp 1600w" sizes="(max-width:700px) 92vw, 43vw" width="1600" height="900" alt="3D emblem of the Association of Materials Science and Engineering Students, half gear and half molecule" loading="lazy"></a>
+      <figcaption>Student association emblem</figcaption>
+    </figure>
+    <figure style="--c:#0c0d13;--t:#fff;--a:1;--s:3.778;--n:2;--ps:2;--pn:1">
+      <a class="shot" href="img/spotify-1600.webp"><img src="img/spotify-square-560.webp" srcset="img/spotify-square-560.webp 560w, img/spotify-square-1000.webp 1000w" sizes="(max-width:700px) 46vw, 24vw" width="1000" height="1000" alt="3D render of the Spotify icon in bright green, set in a glossy black ring with dark bubbles floating around it" loading="lazy"></a>
+      <figcaption>Spotify icon in 3D</figcaption>
+    </figure>
+    <figure style="--c:#0d2126;--t:#fff;--a:1.778;--s:3.556;--n:1;--ps:2;--pn:1;--pa:1">
+      <a class="shot" href="img/city-day-1800.webp"><img src="img/city-day-800.webp" srcset="img/city-day-800.webp 800w, img/city-day-1800.webp 1800w" sizes="(max-width:700px) 82vw, 46vw" width="1800" height="1012" alt="3D city scene with the Statue of Liberty standing in a square of office towers" loading="lazy"></a>
       <figcaption>City square, day</figcaption>
     </figure>
-    <figure style="--c:#232728;--t:#fff">
-      <a class="shot" href="img/city-night-1800.webp"><img src="img/city-night-800.webp" srcset="img/city-night-800.webp 800w, img/city-night-1800.webp 1800w" sizes="(max-width:700px) 82vw, 40vw" width="1800" height="1013" alt="3D city street at night with neon signs and wet pavement" loading="lazy"></a>
+    <figure style="--c:#232728;--t:#fff;--a:1.778;--s:3.556;--n:1;--ps:1.778;--pn:0">
+      <a class="shot" href="img/city-night-1800.webp"><img src="img/city-night-800.webp" srcset="img/city-night-800.webp 800w, img/city-night-1800.webp 1800w" sizes="(max-width:700px) 92vw, 46vw" width="1800" height="1013" alt="3D city street at night with neon signs and wet pavement" loading="lazy"></a>
       <figcaption>City street, night</figcaption>
     </figure>
   </div>
@@ -429,7 +448,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     </div>
     <div>
       <h3>Graphic design</h3>
-      <p>Launch graphics, posters, social media designs and website visuals.</p>
+      <p>Ads, product flyers, launch graphics, social media designs and website visuals.</p>
       <p class="kit">Photoshop, Illustrator, Canva</p>
     </div>
   </div>
@@ -441,10 +460,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
       <p class="kit">SolidWorks, AutoCAD, FreeCAD</p>
     </div>
     <h3>I also take on</h3>
-    <ul>
-      <li>Review of 3D and design work for AI training</li>
-      <li>Casting simulation, with Altair&rsquo;s Inspire for Casting certificate (2024)</li>
-    </ul>
+    <p>Review, writing and annotation of 3D and design work for AI training.</p>
     <h3>Education and membership</h3>
     <dl class="rows">
       <div><dt>2024</dt><dd>B.Sc. (Hons) Materials Science and Engineering <span>Obafemi Awolowo University</span></dd></div>
@@ -455,7 +471,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     <h3>Experience</h3>
     <dl class="rows">
       <div><dt>2021 to now</dt><dd>Freelance 3D artist and designer <span>Upwork and direct clients</span></dd></div>
-      <div><dt>2026</dt><dd>AI reviewer, 3D and design work <span>Contract, AI training projects</span></dd></div>
+      <div><dt>2026</dt><dd>AI reviewer, writer and annotator <span>3D and design work, contract AI training projects</span></dd></div>
       <div><dt>2025 to 2026</dt><dd>3D generalist and designer <span>Hexabug Technologies O&Uuml;, Estonia</span></dd></div>
       <div><dt>2025 to 2026</dt><dd>Graphic design, CAD, machining and fabrication <span>Central Technological Laboratory and Workshops, Obafemi Awolowo University</span></dd></div>
       <div><dt>2023</dt><dd>Industrial trainee, six months <span>Nigeria Machine Tools Ltd, Osogbo</span></dd></div>
@@ -479,7 +495,9 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     </div>
     <small>Product names and logos belong to their owners.</small>
   </div>
-  <div class="pic"><img src="img/bike-detail-600.webp" srcset="img/bike-detail-600.webp 600w, img/bike-detail-1080.webp 1080w" sizes="(max-width:700px) 100vw, 42vw" width="1080" height="1080" alt="Close-up render of the blue e-bike frame with a folding lock strapped to the down tube" loading="lazy"></div>
+  <figure class="pic"><img src="img/bike-detail-600.webp" srcset="img/bike-detail-600.webp 600w, img/bike-detail-1080.webp 1080w" sizes="(max-width:700px) 100vw, 50vw" width="1080" height="1080" alt="Close-up render of the blue e-bike frame with a folding lock strapped to the down tube" loading="lazy">
+    <figcaption>Fischer Viator 8.0i. Move the light around.</figcaption>
+  </figure>
 </footer>
 
 <dialog id="box" aria-label="Large view">
@@ -487,6 +505,48 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   <div><p></p><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div>
 </dialog>
 
+<script type="x-shader/x-fragment" id="lighting">
+precision highp float;
+uniform sampler2D cut, map;
+uniform vec2 size, lean;
+uniform vec4 spot;
+uniform vec3 lamp;
+uniform vec2 fade;
+out vec4 color;
+// The map holds five gray tiles side by side: normal x, normal y, height, shine, soft outline
+vec4 shape(vec2 p) {
+  vec2 t = vec2(clamp(p.x, .002, .998) * .2, p.y);
+  return vec4(texture(map, t).r, texture(map, t + vec2(.2, 0)).r, texture(map, t + vec2(.4, 0)).r, texture(map, t + vec2(.6, 0)).r);
+}
+float height(vec2 p) { return texture(map, vec2(.4 + clamp(p.x, .002, .998) * .2, p.y)).r; }
+void main() {
+  vec2 p = (vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) - spot.xy) / spot.zw, q = p;
+  for (int i = 0; i < 5; i++) q = p + lean * (height(q) - .45);
+  vec4 s = shape(q), bike = texture(cut, q);
+  // it comes out of the dark at the left, and on phones at the top as well
+  bike *= smoothstep(fade.x, fade.x + .2, q.x) * smoothstep(-.001, fade.y, q.y) * step(q.y, 1.) * step(q.x, 1.);
+  // backdrop: a pool of light, and the shadow of the bike
+  vec2 away = p - lamp.xy;
+  float pool = lamp.z / (1. + dot(away, away) * 2.6);
+  vec2 back = p - away * .13;
+  float shade = texture(map, vec2(.8 + clamp(back.x, .002, .998) * .2, back.y)).r * smoothstep(fade.x + .02, fade.x + .3, p.x) * smoothstep(-.001, fade.y * 1.4, p.y);
+  vec3 wall = vec3(.184, .357, .435) * (.54 + .5 * pool) * (1. - .6 * shade);
+  // bike: soft light, highlights and a warm edge
+  vec3 n = vec3(s.xy * 2. - 1., 0);
+  n.z = sqrt(max(1. - dot(n.xy, n.xy), .02));
+  vec3 l = vec3(lamp.xy, .44) - vec3(q, s.z * .2);
+  float d = dot(l, l), near = lamp.z * .2 / (.1 + d);
+  l *= inversesqrt(d);
+  float k = max(dot(n, normalize(l + vec3(0, 0, 1))), 0.);
+  float gleam = (pow(k, 130.) * 1.1 + pow(k, 18.) * .2) * s.w * near;
+  float edge = pow(1. - n.z, 3.5) * max(dot(normalize(n.xy + .0001), vec2(.8, .6)), 0.) * s.w;
+  vec3 lit = bike.rgb * (.32 + 1.8 * max(dot(n, l), 0.) * near) + bike.a * (gleam * vec3(1, .97, .9) + edge * vec3(1, .66, .06) * 1.6);
+  float top = max(max(lit.r, lit.g), max(lit.b, .001)) / max(bike.a, .001);
+  lit *= (1. - exp(-1.5 * top)) / top;
+  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5;
+  color = vec4(wall * (1. - bike.a) + lit + grain / 255., 1);
+}
+</script>
 <script>
 {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -615,7 +675,7 @@ dialog button:hover{background:#fff;color:#0b0b0b}
     last = now;
     if (speed) { byHand += speed * ms; speed *= Math.exp(-ms / 320); if (Math.abs(speed) < .002) speed = 0; }
     const left = byPage + byHand - turn;
-    turn += calm || hand || speed ? left : left * ease;
+    turn += calm || hand || speed || Math.abs(left) < .05 ? left : left * ease;
     paint();
     frame = speed || Math.abs(left) > .05 ? requestAnimationFrame(run) : 0;
   };
@@ -669,6 +729,108 @@ dialog button:hover{background:#fff;color:#0b0b0b}
   new IntersectionObserver(([seen], watch) => { if (seen.isIntersecting) { watch.disconnect(); loadAll(); } }, {rootMargin: '500px'}).observe(stage);
   if (!calm) { addEventListener('scroll', pass, {passive: true}); pass(); }
   paint();
+
+  // The last picture is a render with its backdrop cut away and a map of its shape (normals, height, shine).
+  // That is enough to light it again here: the light follows the mouse, a finger or the scrolling.
+  const end = document.getElementById('contact'), frameBox = end.querySelector('.pic');
+  const light = async () => {
+    const view = document.createElement('canvas'), gl = view.getContext('webgl2', {alpha: false, antialias: false, depth: false});
+    if (!gl) return;
+    const art = await Promise.all(['cut', 'map'].map(async n => {
+      const file = await fetch(`img/bike-light-${n}.webp`), i = picture(URL.createObjectURL(await file.blob()));
+      await i.decode();
+      return i;
+    }));
+    const prog = gl.createProgram();
+    for (const [type, code] of [[gl.VERTEX_SHADER, 'in vec2 a;void main(){gl_Position=vec4(a,0,1);}'], [gl.FRAGMENT_SHADER, document.getElementById('lighting').textContent]]) {
+      const part = gl.createShader(type);
+      gl.shaderSource(part, '#version 300 es\n' + code);
+      gl.compileShader(part);
+      gl.attachShader(prog, part);
+    }
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+    const u = n => gl.getUniformLocation(prog, n), at = Object.fromEntries(['size', 'spot', 'lamp', 'lean', 'fade'].map(n => [n, u(n)]));
+    art.forEach((img, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !i);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, i ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
+      if (!i) gl.generateMipmap(gl.TEXTURE_2D);
+      gl.uniform1i(u(['cut', 'map'][i]), i);
+    });
+    // x and y of the light across the picture, how bright it is, and how far the picture leans
+    const now = calm ? [.76, .4, 1, 0, 0] : [1.05, -.25, 0, 0, 0];
+    let goal = [.76, .4, 1, 0, 0], held = false, spot, ratio, busy = 0, last = 0, slow = 0, sharp = 1;
+    const lamp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    lamp.setAttribute('viewBox', '0 0 44 44');
+    lamp.setAttribute('class', 'lamp');
+    lamp.setAttribute('aria-hidden', 'true');
+    lamp.innerHTML = '<circle cx="22" cy="22" r="17" fill="none" stroke="#ffd21f" stroke-width="1.5" stroke-dasharray="4.5 4.4"/><circle cx="22" cy="22" r="4.5" fill="#ffd21f"/>';
+    const draw = () => {
+      gl.uniform4f(at.spot, spot[0] * ratio, spot[1] * ratio, spot[2] * ratio, spot[2] * ratio);
+      gl.uniform3f(at.lamp, now[0], now[1], now[2]);
+      gl.uniform2f(at.lean, now[3], now[4]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      lamp.style.transform = `translate(${spot[0] + now[0] * spot[2]}px,${spot[1] + now[1] * spot[2]}px)`;
+    };
+    const glide = t => {
+      const ms = last ? t - last : 16, by = 1 - Math.exp(-ms * (held ? .021 : .0028));
+      let left = 0;
+      last = t;
+      goal.forEach((g, i) => { const d = g - now[i]; left += Math.abs(d); now[i] += d * by; });
+      busy = left > .004 ? requestAnimationFrame(glide) : last = 0;
+      // A slow device draws fewer pixels while the light moves, and all of them once it rests
+      slow = ms > 45 ? slow + 1 : 0;
+      if (slow > 4 && sharp > .4) { sharp *= .6; slow = 0; fit(); } else if (!busy && sharp < 1) fit(); else draw();
+    };
+    const go = () => { if (!busy) { busy = requestAnimationFrame(glide); if (sharp < 1) fit(); } };
+    const fit = () => {
+      const f = frameBox, side = Math.max(f.clientWidth, f.clientHeight) * 1.05;
+      ratio = Math.min(devicePixelRatio, 2) * (busy ? sharp : 1);
+      view.width = end.clientWidth * ratio; view.height = end.clientHeight * ratio;
+      gl.viewport(0, 0, view.width, view.height);
+      gl.uniform2f(at.size, view.width, view.height);
+      spot = [f.offsetLeft + f.clientWidth - side * .975, f.offsetTop + (f.clientHeight - side) * .45, side];
+      gl.uniform2f(at.fade, (f.offsetLeft - spot[0]) / side, f.offsetTop > 9 ? .16 : 0);
+      draw();
+    };
+    // Without a mouse on it, the light comes down the frame as the page scrolls to its end
+    const rest = () => {
+      const r = end.getBoundingClientRect(), k = Math.min(Math.max((innerHeight - r.top) / r.height, 0), 1);
+      goal = [.88 - .12 * k, -.05 + .45 * k, 1, .01 - .01 * k, .02 - .02 * k];
+      if (r.top < innerHeight) go();
+    };
+    end.append(view, lamp);
+    end.classList.add('lit');
+    view.addEventListener('webglcontextlost', () => { end.classList.remove('lit'); view.remove(); lamp.remove(); });
+    fit();
+    new ResizeObserver(fit).observe(end);
+    if (calm) return;
+    if (mouse) frameBox.style.cursor = 'none';
+    const hold = e => {
+      if (e.pointerType !== 'mouse' && !frameBox.contains(e.target)) return;
+      const r = view.getBoundingClientRect(), x = (e.clientX - r.left - spot[0]) / spot[2], y = (e.clientY - r.top - spot[1]) / spot[2];
+      held = true;
+      goal = [Math.max(x, .06), y, 1, (x - .5) * .05, (y - .5) * .05];
+      go();
+    };
+    end.addEventListener('pointerdown', hold);
+    end.addEventListener('pointermove', hold);
+    // A finger leaves the light where it was, a mouse takes it back to its place
+    for (const kind of ['pointerleave', 'pointercancel']) end.addEventListener(kind, e => { held = false; if (e.pointerType === 'mouse') rest(); });
+    addEventListener('scroll', () => { if (!held) rest(); }, {passive: true});
+    rest();
+  };
+  new IntersectionObserver(([seen], watch) => { if (seen.isIntersecting) { watch.disconnect(); light().catch(() => {}); } }, {rootMargin: '600px'}).observe(end);
 
   // Copy the email address
   const copy = document.getElementById('copy'), mail = document.getElementById('mail');
